@@ -1,9 +1,9 @@
 #!/bin/bash
 
-cctv(){
+iot(){
     critical_down=0 # Inisialisasi flag untuk status WEST/EAST
     # Saring hanya baris yang mengandung data CCTV dari MEGA_CMD
-    n=0; CCTV_DATA=$(echo "$RAW_DATA" | grep "^CCTV|")
+    n=0; CCTV_DATA=$(echo "$RAW_DATA" | grep "^CCTV|" | grep -Evi "Exhaust")
     while IFS='|' read -r PREFIX HSTNAME IPADDR PING_RESULT; do
         
         # Lewati jika baris kosong (pengaman)
@@ -19,7 +19,7 @@ cctv(){
             echo "[$(date +'%Y%m%d_%H:%M:%S')] - RTO ${HSTNAME} ${IPADDR}"
             
             # LOGIKA BARU: Cek apakah yang mati adalah WEST atau EAST
-            if [[ "$HSTNAME" == "CCTV_WEST" || "$HSTNAME" == "CCTV_EAST" ]]; then
+            if [[ "$HSTNAME" == "CCTV_Xiaomi" || "$HSTNAME" == "CCTV_EAST" ]]; then
                 critical_down=1
                 DOWN_DEVICE_NAME=$HSTNAME # Untuk keperluan pesan alert
             fi

@@ -6,7 +6,7 @@ export HOST_LAB="${HOMELAB}/homelab-1"
 
 source ${HOMELAB}/vault.sh
 source ${HOST_LAB}/get_data_mikrotik.sh
-source ${HOST_LAB}/check_cctv.sh
+source ${HOST_LAB}/check_iot.sh
 source ${HOST_LAB}/check_rtrwNet.sh
 source ${HOST_LAB}/check_hectic_isp.sh
 source ${HOST_LAB}/check_traffic_distribution.sh
@@ -26,7 +26,7 @@ source ${HOMELAB}/housekeeping.sh
 main(){
     vault
     get_data
-    cctv
+    iot
     rtrw
     check_hectic_isp
     traffic_distribution
