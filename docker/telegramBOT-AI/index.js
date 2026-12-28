@@ -16,10 +16,10 @@ console.log(`Bot AI Asisten Penulis berhasil berjalan...`);
 
 // Menangkap error global
 process.on('unhandledRejection', (reason, promise) => {
-  console.error('⚠️ Terjadi Unhandled Rejection di: ', promise, ' alasan: ', reason);
+  console.error('Terjadi Unhandled Rejection di: ', promise, ' alasan: ', reason);
 });
 process.on('uncaughtException', (error) => {
-  console.error('⚠️ Terjadi Uncaught Exception: ', error);
+  console.error('Terjadi Uncaught Exception: ', error);
 });
 
 // --- FITUR BARU: PERINTAH RESET CHAT (/newchat atau /reset) ---

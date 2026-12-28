@@ -2,8 +2,8 @@ version: "3.10"
 
 services:
   grafana:
-    image: registry.localhostaddr.biz.id/grafana/grafana:latest
-    #image: grafana/grafana:latest
+    #image: registry.localhostaddr.biz.id/grafana/grafana:latest
+    image: grafana/grafana:13.4.1
     ports:
       - target: 3000
         published: 3030

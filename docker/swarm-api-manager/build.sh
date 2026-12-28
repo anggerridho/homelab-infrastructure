@@ -1,5 +1,5 @@
 apiMananger="registry.localhostaddr.biz.id/api-manager:1.1"
-alertSVC="registry.localhostaddr.biz.id/alert-service:0.9"
+alertSVC="registry.localhostaddr.biz.id/alert-service:1.2"
 
 # docker build --no-cache -t ${apiMananger} ./api-manager
 

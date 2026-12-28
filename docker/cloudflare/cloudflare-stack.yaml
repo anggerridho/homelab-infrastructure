@@ -2,7 +2,7 @@ version: "3.10"
 
 services:
   tunnel:
-    image: cloudflare/cloudflared:2026.6.1
+    image: cloudflare/cloudflared:2026.12.2
     #image: registry.localhostaddr.biz.id/cloudflare/cloudflared:latest
     command: tunnel --no-autoupdate --protocol http2 --metrics 0.0.0.0:2000 run
     env_file:

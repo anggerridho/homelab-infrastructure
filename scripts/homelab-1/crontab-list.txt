@@ -6,9 +6,9 @@ HOST_LAB="/root/homelab-infrastructure/scripts/homelab-1"
 #0 */1 * * * ${HOMELAB}/rclone_timer.sh
 
 0 * * * * ${HOST_LAB}/grafana-backup.sh #>> /var/log/grafana_backup.log 2>&1
-*/5 * * * * ${HOST_LAB}/check-rtrwNET-connection.sh #>> /var/log/check-rtrwNET-connection.log 2>&1
+*/3 * * * * ${HOST_LAB}/check-rtrwNET-connection.sh #>> /var/log/check-rtrwNET-connection.log 2>&1
 * * * * * ${HOST_LAB}/watchdog.sh #>> /var/log/watchdog.log 2>&1
-50 5,17 * * * ${HOST_LAB}/disconnect_vpn.sh >> /var/log/disconnect_vpn.log 2>&1
-0 1 * * * ${HOST_LAB}/backupMikroTik.sh >> /var/log/backupMikroTik.log 2>&1
-@reboot ${HOST_LAB}/startup.sh >> /var/log/startup.log 2>&1
-52 5 * * * ${HOST_LAB}/reboot.sh
+50 5,17 * * * ${HOST_LAB}/disconnect_vpn.sh #>> /var/log/disconnect_vpn.log 2>&1
+0 1 * * * ${HOST_LAB}/backupMikroTik.sh #>> /var/log/backupMikroTik.log 2>&1
+@reboot ${HOST_LAB}/startup.sh #>> /var/log/startup.log 2>&1
+# 52 5 6 * * ${HOST_LAB}/reboot.sh

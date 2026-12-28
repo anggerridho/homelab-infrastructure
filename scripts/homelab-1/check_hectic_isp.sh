@@ -36,7 +36,7 @@ check_hectic_isp(){
                 IS_LOCKED=$(redis-cli -h ${REDIS_HOST} GET "$REDIS_KEY")
 
                 if [ "$IS_LOCKED" != "1" ]; then
-                    MSG="⚠️ *ALERT HECTIC ISP*%0A%0AISP: *$ISP_NAME*%0ATrafik: *$RX_MBPS Mbps*%0AStatus: *FULL / OVER THRESHOLD*"
+                    MSG="*ALERT HECTIC ISP*%0A%0AISP: *$ISP_NAME*%0ATrafik: *$RX_MBPS Mbps*%0AStatus: *FULL / OVER THRESHOLD*"
                     echo "[$ISP_NAME] Hectic! Mengirim alert..."
                     
                     TxT="$(echo "${MSG}")" ${HOMELAB}/alertelegram.sh

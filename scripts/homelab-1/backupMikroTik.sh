@@ -38,3 +38,5 @@ find ${BACKUP_DIR} -type f -mtime +$RETENTION_DAYS -name "backup_*" -exec rm {} 
 echo "[$(date)] File yang lebih lama dari $RETENTION_DAYS hari telah dihapus."
 
 echo "[$(date)] Backup SELESAI!"
+
+${HOMELAB}/cleanup_alerts_log.sh

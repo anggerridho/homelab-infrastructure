@@ -68,7 +68,7 @@ rtrw(){
                 # elif [[ "$PACKET_LOSS" -gt 20 ]] || [[ "$AVG_LATENCY" -gt 150 ]]; then
                 elif [[ "$PACKET_LOSS" -gt 50 ]]; then
                     if [ "$HAS_SLOW_ALERT" != "1" ]; then
-                        MSG="[$(date +'%Y%m%d_%H:%M:%S')] - ⚠️ WARNING: Koneksi ${READ_CLIENT} (${TARGET_IP}) terindikasi lambat/buruk! Loss: ${PACKET_LOSS}% | Latency: ${AVG_LATENCY}ms"
+                        MSG="[$(date +'%Y%m%d_%H:%M:%S')] - WARNING: Koneksi ${READ_CLIENT} (${TARGET_IP}) terindikasi lambat/buruk! Loss: ${PACKET_LOSS}% | Latency: ${AVG_LATENCY}ms"
                         echo "${MSG}"
                         TxT="$(echo "${MSG}")" ${HOMELAB}/alertelegram.sh
                         redis-cli -h ${REDIS_HOST} SET $SLOW_FLAG "1" EX 3600 > /dev/null 2>&1
@@ -171,7 +171,7 @@ rtrw(){
             if [ "$FAKE_CONNECT" -eq 1 ]; then
                 HAS_FAKE_ALERT=$(redis-cli -h ${REDIS_HOST} GET $FAKE_FLAG)
                 if [ "$HAS_FAKE_ALERT" != "1" ]; then
-                    MSG="[$(date +'%Y%m%d_%H:%M:%S')] - ⚠️ ALERT: ${READ_CLIENT} (${TARGET_IP}) is FAKE CONNECT (Timeout)!"
+                    MSG="[$(date +'%Y%m%d_%H:%M:%S')] - ALERT: ${READ_CLIENT} (${TARGET_IP}) is FAKE CONNECT (Timeout)!"
                     echo "${MSG}"
                     TxT="$(echo "${MSG}")" ${HOMELAB}/alertelegram.sh
                     redis-cli -h ${REDIS_HOST} SET $FAKE_FLAG "1" > /dev/null 2>&1

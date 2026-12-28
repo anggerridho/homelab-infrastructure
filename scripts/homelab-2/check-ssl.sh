@@ -23,7 +23,7 @@ REMAINING_DAYS=$(( (EXP_EPOCH - CURRENT_EPOCH) / 86400 ))
 
 # Kirim alert jika sisa hari kurang dari atau sama dengan threshold
 if [ "$REMAINING_DAYS" -le "$DAYS_THRESHOLD" ]; then
-    MSG="[$(date +'%Y-%m-%d %H:%M:%S')] ⚠️ SSL Alert: Sertifikat $DOMAIN tersisa $REMAINING_DAYS hari (Expired: $EXP_DATE). Segera jalankan adguardSSL.sh!"
+    MSG="[$(date +'%Y-%m-%d %H:%M:%S')] SSL Alert: Sertifikat $DOMAIN tersisa $REMAINING_DAYS hari (Expired: $EXP_DATE). Segera jalankan adguardSSL.sh!"
 
     # Eksekusi script Telegram alert
     TxT="$MSG" bash "$ALERT_SCRIPT"

@@ -14,44 +14,67 @@ app.use(express.json());
 
 const getTimestamp = () => `[${new Date().toISOString().replace('T', ' ').split('.')[0]}]`;
 
+const getCompactTimestamp = () => {
+    const now = new Date();
+    const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Jakarta',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+    }).formatToParts(now).reduce((acc, part) => {
+        acc[part.type] = part.value;
+        return acc;
+    }, {});
+
+    return `${parts.year}${parts.month}${parts.day}_${parts.hour}:${parts.minute}:${parts.second}`;
+};
+
 // Catat waktu kapan container ini menyala (dalam detik)
 const STARTUP_TIME = Math.floor(Date.now() / 1000);
 
 // === PENANGANAN KONEKSI ZOMBIE (FAIL-FAST) ===
 let pollingErrorCount = 0;
-let resetTimer = null; // Tambahkan variabel untuk timer
+let resetTimer = null;
 
 bot.on('polling_error', (error) => {
-    // Tangkap kode error spesifik selain pesannya
     const errorCode = error.code || (error.response && error.response.statusCode);
+    const statusCode = error.response?.statusCode;
     console.error(`${getTimestamp()} [Polling Error]`, errorCode, error.message);
 
-    // Kategori error jaringan (NAT Timeout, DNS putus, dll) yang memicu mati suri
+    // 1. Deteksi gangguan jaringan lokal (ISP/DNS/Socket)
     const isNetworkError =
         errorCode === 'EFATAL' ||
         errorCode === 'ETIMEDOUT' ||
         errorCode === 'ECONNRESET' ||
         errorCode === 'ENOTFOUND' ||
-        error.message?.includes('network timeout') || // Gunakan tanda tanya (?) untuk mencegah TypeError
-        error.message?.includes('EAI_AGAIN');         // Tangkap error DNS spesifik
+        error.message?.includes('network timeout') ||
+        error.message?.includes('EAI_AGAIN');
 
-    if (isNetworkError) {
+    // 2. Deteksi gangguan dari sisi Server Telegram (502 Bad Gateway, 503, 504, dll)
+    const isTelegramServerError = 
+        [500, 502, 503, 504].includes(statusCode) ||
+        error.message?.includes('502 Bad Gateway') ||
+        error.message?.includes('503 Service Unavailable') ||
+        error.message?.includes('504 Gateway Timeout');
+
+    if (isNetworkError || isTelegramServerError) {
         pollingErrorCount++;
-        console.error(`${getTimestamp()} ⚠️ Terdeteksi gangguan jaringan ke Telegram (${pollingErrorCount}/3).`);
+        console.error(`${getTimestamp()} Terdeteksi gangguan komunikasi ke Telegram (${pollingErrorCount}/3).`);
 
         if (pollingErrorCount >= 3) {
-            console.error(`${getTimestamp()} 🔴 Koneksi mati suri terdeteksi! Membunuh proses (Exit 1) agar Docker Swarm melakukan Auto-Restart...`);
+            console.error(`${getTimestamp()} 🔴 Gangguan beruntun terdeteksi! Membunuh proses (Exit 1) agar Docker Swarm melakukan Auto-Restart...`);
             process.exit(1);
         }
 
-        // --- MEKANISME RESET BERBASIS WAKTU ---
-        // Bersihkan timer lama jika ada error baru yang beruntun
+        // Reset hitungan jika dalam 60 detik tidak ada error lanjutan
         if (resetTimer) clearTimeout(resetTimer);
-
-        // Buat timer baru: jika selama 60 detik tidak ada error lagi, reset hitungan ke 0
         resetTimer = setTimeout(() => {
             pollingErrorCount = 0;
-            console.log(`${getTimestamp()} 🟢 Jaringan kembali stabil, mereset hitungan error.`);
+            console.log(`${getTimestamp()} 🟢 Komunikasi Telegram kembali stabil, mereset hitungan error.`);
         }, 60000);
     }
 });
@@ -191,7 +214,7 @@ bot.onText(/\/otp(?: (.+))?/, async (msg, match) => {
 
     const code = match[1];
     if (!code) {
-        return bot.sendMessage(chatId, `⚠️ Format salah. Ketik kode beserta perintahnya.\nContoh: \`/otp 123456\``, { parse_mode: 'Markdown' });
+        return bot.sendMessage(chatId, `Format salah. Ketik kode beserta perintahnya.\nContoh: \`/otp 123456\``, { parse_mode: 'Markdown' });
     }
 
     bot.sendMessage(chatId, `⏳ Mengirim kode OTP ${code}...`);
@@ -235,10 +258,5 @@ app.all('/api/alert', async (req, res) => {
 
 app.listen(PORT, () => {
     console.log(`${getTimestamp()} Alert Service (Bot Polling) berjalan di port ${PORT}`);
-
-    // --- NOTIFIKASI STARTUP / RESTART ---
-    const startupMsg = `🤖 *Sistem Online*\n\nAlert Service baru saja menyala/restart dan siap menerima perintah Anda.`;
-
-    bot.sendMessage(TELEGRAM_CHAT_ID, startupMsg, { parse_mode: 'Markdown' })
-        .catch(err => console.error(`${getTimestamp()} Gagal mengirim notif startup:`, err.message));
+    bot.sendMessage(TELEGRAM_CHAT_ID, `[${getCompactTimestamp()}] - Alert Service is online`);
 });

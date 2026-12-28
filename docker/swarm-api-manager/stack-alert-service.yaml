@@ -3,7 +3,7 @@ version: '3.8'
 services:
   alert-service:
     # image: local-alert-service:0.2
-    image: registry.localhostaddr.biz.id/alert-service:1.0
+    image: registry.localhostaddr.biz.id/alert-service:1.2
     environment:
       - API_KEY=${API_KEY}
       - TELEGRAM_TOKEN=${TELEGRAM_TOKEN}

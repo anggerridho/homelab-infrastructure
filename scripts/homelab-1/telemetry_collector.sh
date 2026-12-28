@@ -70,7 +70,7 @@ if [ "$AVG_TIME_MS" -ge "$LATENCY_THRESHOLD" ]; then
         redis-cli -h "$REDIS_HOST" SET $REDIS_KEY_LATENCY "1" > /dev/null 2>&1
         
         # Kirim Alert Telegram
-        MSG="[$(date +'%Y%m%d_%H:%M:%S')] - ⚠️ WARNING: AdGuard Latency High! (${AVG_TIME_MS} ms)"
+        MSG="[$(date +'%Y%m%d_%H:%M:%S')] - WARNING: AdGuard Latency High! (${AVG_TIME_MS} ms)"
         TxT="$(echo "${MSG}")" ${HOMELAB}/alertelegram.sh
         
         echo "[ALERT] Latensi AdGuard Tinggi: ${AVG_TIME_MS}ms. Lock aktif." #>> "$LOG_FILE"
