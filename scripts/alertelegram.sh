@@ -22,8 +22,8 @@ fi
 # Hapus prefix tanggal [20261228_14:24:39] - khusus untuk kolom message di InfluxDB
 CLEAN_MSG=$(echo "${RAW_MSG}" | sed -E 's/^\[[0-9]{8}_[0-9]{2}:[0-9]{2}:[0-9]{2}\][[:space:]]*-[[:space:]]*//')
 
-# Escape karakter khusus untuk InfluxDB Line Protocol
-SAFE_MSG=$(echo "${CLEAN_MSG}" | tr '\n' ' ' | sed 's/\\/\\\\/g; s/"/\\"/g')
+# Ganti newline (\n dan %0A) jadi spasi, lalu escape karakter khusus untuk InfluxDB Line Protocol
+SAFE_MSG=$(echo "${CLEAN_MSG}" | tr '\n' ' ' | sed 's/%0A/ /g; s/\\/\\\\/g; s/"/\\"/g')
 
 # 4. Kirim ke InfluxDB (measurement: system_alerts)
 curl -s --connect-timeout 5 --max-time 10 \

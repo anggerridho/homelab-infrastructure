@@ -34,7 +34,7 @@ traffic_distribution(){
 
                 if [ "$IS_LOCKED" != "1" ]; then
                     # Kirim Alert Telegram
-                    MSG="🔥 *HECTIC JALUR LOKAL*%0A%0AJalur: *$PATH_NAME*%0AInterface: *$INTERFACE*%0ATrafik: *$TX_MBPS Mbps*%0AStatus: *Jenuh / Full*"
+                    MSG="HECTIC JALUR LOKAL Jalur: $PATH_NAME Interface: $INTERFACE Trafik: $TX_MBPS Mbps Status: Jenuh / Full"
                     TxT="$(echo "${MSG}")" ${HOMELAB}/alertelegram.sh
 
                     # Pasang lock di Redis
